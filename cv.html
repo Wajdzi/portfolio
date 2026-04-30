@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV — Jakub Rusok | Junior IT</title>
+    <meta name="description"
+        content="Curriculum Vitae — Jakub Rusok, Technik Informatyk, Student Informatyki. Kandydat na stanowisko Junior IT.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f4f5;
+            color: #09090b;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* =================== CARD =================== */
+        .cv-card {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 8px 48px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* =================== SECTION DIVIDER =================== */
+        .section-sep {
+            border: none;
+            border-top: 1px solid #f0f0f0;
+            margin: 0;
+        }
+
+        /* =================== SECTION LABEL =================== */
+        .section-label {
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        /* =================== PILLS / SKILLS =================== */
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.28rem 0.85rem;
+            border-radius: 9999px;
+            background: #f4f4f5;
+            color: #09090b;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: background 0.15s, transform 0.15s;
+        }
+
+        .pill:hover {
+            background: #e4e4e7;
+            transform: translateY(-1px);
+        }
+
+        /* =================== BADGE (certyfikat) =================== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* =================== TIMELINE =================== */
+        .tl-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3b82f6;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .tl-dot.gray {
+            background: #d4d4d8;
+        }
+
+        /* =================== PROGRESS BAR =================== */
+        .lang-bar {
+            height: 4px;
+            border-radius: 9999px;
+            background: #f0f0f0;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .lang-fill {
+            height: 100%;
+            border-radius: 9999px;
+            background: #3b82f6;
+        }
+
+        /* =================== PRINT BUTTON =================== */
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #09090b;
+            color: #fff;
+            font-weight: 600;
+            padding: 0.65rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            border: none;
+        }
+
+        .print-btn:hover {
+            background: #3b82f6;
+            transform: scale(1.03);
+        }
+
+        /* =================== PRINT STYLES =================== */
+        @media print {
+            body {
+                background: #fff;
+                font-size: 10.5pt;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .cv-card {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .cv-header {
+                padding: 2cm 2cm 1.2cm !important;
+            }
+
+            .cv-body {
+                padding: 1.2cm 2cm !important;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-10 px-4 sm:px-8 overflow-x-hidden w-full">
+
+    <!-- ============ TOOLBAR (no-print) ============ -->
+    <div class="max-w-4xl mx-auto flex items-center justify-between mb-8 no-print">
+        <a href="./index.html"
+            onclick="if(window!==window.parent){window.parent.postMessage('close-cv-modal', '*'); return false;} else {window.location.href='./index.html'; return false;}"
+            class="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 transition-colors">
+            <i class="fa-solid fa-arrow-left"></i> Wróć do portfolio
+        </a>
+        <button onclick="window.print()" class="print-btn"
+            style="text-decoration:none; border:none; outline:none; font-family:inherit;">
+            <i class="fa-solid fa-file-pdf"></i> Zapisz PDF
+        </button>
+    </div>
+
+    <!-- ============ CV CARD ============ -->
+    <div class="cv-card max-w-4xl mx-auto">
+
+        <!-- ========== HEADER — ciemny pasek ========== -->
+        <div
+            class="cv-header bg-zinc-950 px-8 sm:px-14 py-10 flex flex-col sm:flex-row items-start sm:items-center gap-8">
+
+            <!-- Zdjęcie / awatar -->
+            <div
+                class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex-shrink-0 overflow-hidden bg-white/10 border-2 border-white/20 flex items-center justify-center">
+                <img src="zdj.jpg" alt="Jakub Rusok" class="w-full h-full object-cover"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                <div style="display:none;" class="w-full h-full flex items-center justify-center">
+                    <i class="fa-regular fa-user text-3xl text-white/40"></i>
+                </div>
+            </div>
+
+            <!-- Dane główne -->
+            <div class="flex-1">
+                <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-none mb-1">Jakub Rusok</h1>
+                <p class="text-blue-400 font-semibold text-base mb-5">Student Informatyki &nbsp;|&nbsp; Kandydat na
+                    stanowisko Junior IT</p>
+
+                <!-- Kontakty -->
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-400">
+                    <a href="mailto:kubarusok2004@wp.pl"
+                        class="flex items-center gap-1.5 hover:text-white transition-colors">
+                        <i class="fa-regular fa-envelope text-blue-400 text-xs"></i>
+                        kubarusok2004@wp.pl
+                    </a>
+                    <a href="tel:+48887280626" class="flex items-center gap-1.5 hover:text-white transition-colors">
+                        <i class="fa-solid fa-phone text-blue-400 text-xs"></i>
+                        +48 887 280 626
+                    </a>
+                    <a href="https://www.linkedin.com/in/jakub-rusok-80207b375/" target="_blank"
+                        class="flex items-center gap-1.5 hover:text-white transition-colors">
+                        <i class="fa-brands fa-linkedin-in text-blue-400 text-xs"></i>
+                        linkedin.com/in/jakub-rusok
+                    </a>
+                    <a href="https://github.com/wajdzi" target="_blank"
+                        class="flex items-center gap-1.5 hover:text-white transition-colors">
+                        <i class="fa-brands fa-github text-blue-400 text-xs"></i>
+                        github.com/wajdzi
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== BODY — dwukolumnowy układ ========== -->
+        <div class="cv-body px-8 sm:px-14 py-10 grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-x-12 gap-y-10">
+
+            <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                 LEWA KOLUMNA
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+            <div class="space-y-9">
+
+                <!-- Umiejętności techniczne -->
+                <section>
+                    <p class="section-label">Umiejętności</p>
+
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <p class="font-semibold text-zinc-800 flex items-center gap-2 mb-1.5">
+                                <i class="fa-brands fa-html5 text-orange-500 w-4 text-center"></i> Tworzenie stron
+                            </p>
+                            <p class="text-zinc-500 leading-relaxed text-xs">
+                                HTML, CSS, JavaScript (podstawy), Tailwind CSS, podstawy relacyjnych baz danych.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-zinc-800 flex items-center gap-2 mb-1.5">
+                                <i class="fa-brands fa-windows text-blue-500 w-4 text-center"></i> Systemy operacyjne
+                            </p>
+                            <p class="text-zinc-500 leading-relaxed text-xs">
+                                Biegła obsługa i administracja Windows, rozwiązywanie problemów; podstawy Linux.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-zinc-800 flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-network-wired text-blue-500 w-4 text-center"></i> Sieci
+                                komputerowe
+                            </p>
+                            <p class="text-zinc-500 leading-relaxed text-xs">
+                                Konfiguracja sieci LAN, sprzęt sieciowy (routery, switche) i podstawowe protokoły.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-zinc-800 flex items-center gap-2 mb-1.5">
+                                <i class="fa-solid fa-computer text-zinc-500 w-4 text-center"></i> Sprzęt PC
+                            </p>
+                            <p class="text-zinc-500 leading-relaxed text-xs">
+                                Diagnozowanie usterek, montaż podzespołów, konfiguracja urządzeń peryferyjnych.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pigułki technologiczne -->
+                    <div class="flex flex-wrap gap-1.5 mt-4">
+                        <span class="pill"><i class="fa-brands fa-html5 text-orange-500"></i> HTML &amp; CSS</span>
+                        <span class="pill"><i class="fa-brands fa-js text-yellow-400"></i> JS (podstawy)</span>
+                        <span class="pill"><i class="fa-solid fa-database text-violet-600"></i> Bazy danych</span>
+                        <span class="pill"><i class="fa-brands fa-linux text-zinc-700"></i> Linux (podstawy)</span>
+                        <span class="pill"><i class="fa-solid fa-file-word text-blue-600"></i> MS Office</span>
+                    </div>
+                </section>
+
+                <hr class="section-sep">
+
+                <!-- Języki -->
+                <section>
+                    <p class="section-label">Języki</p>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-zinc-800">Polski</span>
+                                <span class="text-zinc-400 text-xs">Ojczysty</span>
+                            </div>
+                            <div class="lang-bar">
+                                <div class="lang-fill" style="width:100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-zinc-800">Angielski</span>
+                                <span class="text-zinc-400 text-xs">B1</span>
+                            </div>
+                            <div class="lang-bar">
+                                <div class="lang-fill" style="width:55%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="section-sep">
+
+                <!-- Certyfikaty -->
+                <section>
+                    <p class="section-label">Certyfikaty</p>
+                    <div class="flex flex-col gap-2">
+                        <span class="badge">
+                            <i class="fa-solid fa-certificate"></i> INF.02
+                        </span>
+                        <p class="text-zinc-500 text-xs leading-relaxed -mt-1 mb-1">
+                            Administracja i eksploatacja systemów, urządzeń peryferyjnych i sieci LAN
+                        </p>
+                        <span class="badge">
+                            <i class="fa-solid fa-certificate"></i> INF.03
+                        </span>
+                        <p class="text-zinc-500 text-xs leading-relaxed -mt-1 mb-1">
+                            Tworzenie i administrowanie stronami / aplikacjami internetowymi oraz bazami danych
+                        </p>
+                        <span class="badge" style="background:#f0fdf4; color:#15803d; border-color:#bbf7d0;">
+                            <i class="fa-solid fa-language"></i> Certyfikat z jęz. angielskiego B1
+                        </span>
+                        <p class="text-zinc-500 text-xs leading-relaxed -mt-1">
+                            Poziom B1 — ze stażu Erasmus+ (Derry, Irlandia, 2021)
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                 PRAWA KOLUMNA
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+            <div class="space-y-9">
+
+                <!-- O mnie -->
+                <section>
+                    <p class="section-label">O mnie</p>
+                    <p class="text-zinc-700 text-sm leading-relaxed">
+                        Jestem technikiem informatykiem oraz studentem informatyki w Wyższej Szkole Informatyki i
+                        Zarządzania w Bielsku-Białej . Posiadam państwowe kwalifikacje INF.02 i
+                        INF.03, co potwierdza moją wiedzę z zakresu administracji systemami, sieci LAN
+                        oraz tworzenia stron i baz danych. Podczas zagranicznego stażu Erasmus+ w Irlandii
+                        współtworzyłem platformę edukacyjną do nauki zdalnej. Szukam pierwszej pracy w branży
+                        IT, gdzie będę mógł zdobyć komercyjne doświadczenie i rozwijać się w nowych technologiach.
+                    </p>
+                </section>
+
+                <hr class="section-sep">
+
+                <!-- Doświadczenie zawodowe -->
+                <section>
+                    <p class="section-label">Doświadczenie zawodowe</p>
+                    <div class="space-y-6">
+
+                        <!-- Amazon -->
+                        <div class="flex gap-3">
+                            <div class="tl-dot mt-1"></div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                                    <p class="font-bold text-zinc-900 text-sm">Pracownik Magazynowy</p>
+                                    <span class="text-xs text-zinc-400 whitespace-nowrap">07.2024 – obecnie</span>
+                                </div>
+                                <p class="text-blue-500 font-medium text-xs mb-1.5">Amazon &nbsp;·&nbsp; Gorzyczki</p>
+                                <ul class="text-zinc-600 text-xs leading-relaxed list-disc list-inside space-y-0.5">
+                                    <li>Praca z użyciem technologii mobilnych (skanery, terminale) i firmowych systemów
+                                        ewidencji.</li>
+                                    <li>Utrzymanie płynności procesów logistycznych i odpowiedzialność za powierzone
+                                        zadania.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sara -->
+                        <div class="flex gap-3">
+                            <div class="tl-dot gray mt-1"></div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                                    <p class="font-bold text-zinc-900 text-sm">Praktykant / Serwisant sprzętu
+                                        komputerowego</p>
+                                    <span class="text-xs text-zinc-400 whitespace-nowrap">11.2022 – 12.2022</span>
+                                </div>
+                                <p class="text-blue-500 font-medium text-xs mb-1.5">Sklep Komputerowy Sara &nbsp;·&nbsp;
+                                    Rydułtowy</p>
+                                <ul class="text-zinc-600 text-xs leading-relaxed list-disc list-inside space-y-0.5">
+                                    <li>Diagnozowanie usterek sprzętowych oraz rozwiązywanie problemów z oprogramowaniem
+                                        u klientów indywidualnych.</li>
+                                    <li>Składanie komputerów PC z podzespołów, instalacja systemów Windows i
+                                        sterowników.</li>
+                                    <li>Konfiguracja urządzeń peryferyjnych (drukarki, skanery).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Erasmus — PIERWSZA POZYCJA (najbardziej IT-relevantna) -->
+                        <div class="flex gap-3">
+                            <div class="tl-dot gray mt-1"></div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                                    <p class="font-bold text-zinc-900 text-sm flex items-center gap-1.5">
+                                        Praktykant IT — Staż zagraniczny
+                                        <span
+                                            class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <i class="fa-solid fa-globe text-emerald-500" style="font-size:0.6rem;"></i>
+                                            Erasmus+
+                                        </span>
+                                    </p>
+                                    <span class="text-xs text-zinc-400 whitespace-nowrap">11.2021 – 12.2021</span>
+                                </div>
+                                <p class="text-blue-500 font-medium text-xs mb-1.5">North West Academy of English
+                                    &nbsp;·&nbsp; Derry, Irlandia</p>
+                                <ul class="text-zinc-600 text-xs leading-relaxed list-disc list-inside space-y-0.5">
+                                    <li><strong>Projekt:</strong> Współtworzenie i wdrożenie platformy edukacyjnej do
+                                        nauczania zdalnego.</li>
+                                    <li>Bieżące wsparcie techniczne placówki edukacyjnej w międzynarodowym,
+                                        anglojęzycznym środowisku.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <hr class="section-sep">
+
+                <!-- Projekty własne -->
+                <section>
+                    <p class="section-label">Projekty własne</p>
+                    <div class="space-y-6">
+                        <div class="flex gap-3">
+                            <div class="tl-dot mt-1"></div>
+                            <div>
+                                <p class="font-bold text-zinc-900 text-sm">Portfolio osobiste</p>
+                                <p class="text-zinc-500 text-xs mb-1">HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript
+                                    &nbsp;·&nbsp; Tailwind CSS &nbsp;·&nbsp; 2026</p>
+                                <p class="text-zinc-600 text-xs leading-relaxed">
+                                    Stworzenie responsywnej, nowoczesnej wizytówki online. Optymalizacja pracy przy
+                                    wykorzystaniu nowoczesnych narzędzi AI. Strona zawiera animacje CSS, efekt
+                                    glassmorphism, scroll-reveal.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="tl-dot gray mt-1"></div>
+                            <div>
+                                <p class="font-bold text-zinc-900 text-sm">Strona internetowa na studia</p>
+                                <p class="text-zinc-500 text-xs mb-1">HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; 2026</p>
+                                <p class="text-zinc-600 text-xs leading-relaxed">
+                                    Stworzenie nowoczesnej, responsywnej strony zaimplementowanej jako projekt
+                                    zaliczeniowy, zawierającej formularz umożliwiający zapisanie się na warsztaty.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="section-sep">
+
+                <!-- Wykształcenie -->
+                <section>
+                    <p class="section-label">Wykształcenie</p>
+                    <div class="space-y-5">
+
+                        <div class="flex gap-3">
+                            <div class="tl-dot mt-1"></div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                                    <p class="font-bold text-zinc-900 text-sm">Wyższa Szkoła Informatyki i Zarządzania
+                                    </p>
+                                    <span class="text-xs text-zinc-400 whitespace-nowrap">10.2025 – obecnie</span>
+                                </div>
+                                <p class="text-zinc-500 text-xs mt-0.5">Informatyka — Studia I stopnia &nbsp;·&nbsp;
+                                    Bielsko-Biała</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="tl-dot gray mt-1"></div>
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+                                    <p class="font-bold text-zinc-900 text-sm">Zespół Szkół Technicznych</p>
+                                    <span class="text-xs text-zinc-400 whitespace-nowrap">09.2019 – 04.2024</span>
+                                </div>
+                                <p class="text-zinc-500 text-xs mt-0.5 mb-2">Technik Informatyk &nbsp;·&nbsp; Wodzisław
+                                    Śląski</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="badge"><i class="fa-solid fa-certificate"></i> INF.02</span>
+                                    <span class="badge"><i class="fa-solid fa-certificate"></i> INF.03</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- Klauzula RODO -->
+                <div class="border-t border-zinc-100 pt-6">
+                    <p class="text-zinc-400 text-xs leading-relaxed" style="font-size:0.7rem;">
+                        Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji
+                        procesu rekrutacji (zgodnie z ustawą z dnia 10 maja 2018 roku o ochronie danych osobowych (Dz.
+                        Ustaw z 2018, poz. 1000) oraz zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE)
+                        2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem
+                        danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy
+                        95/46/WE (RODO)). Wyrażam zgodę na przetwarzanie moich danych osobowych w zakresie przyszłych
+                        procesów
+                        rekrutacyjnych.
+
+
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM SPACER -->
+    <div class="h-16 no-print"></div>
+
+</body>
+
+</html>

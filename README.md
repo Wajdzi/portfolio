@@ -19,13 +19,13 @@ Ten projekt to w pełni responsywna strona internetowa, która pełni rolę moje
 * Wersja live jest dostępna od ręki bez instalacji.
 * Aby pobrać projekt lokalnie na swój komputer, pobierz pliki w formacie ZIP z repozytorium na GitHubie lub sklonuj repozytorium za pomocą terminala:
 ```bash
-git clone [https://github.com/wajdzi/nazwa-twojego-repozytorium.git](https://github.com/wajdzi/nazwa-twojego-repozytorium.git)
+git clone [https://wajdzi.github.io/portfolio/](https://wajdzi.github.io/portfolio/)
 ```
-*(Pamiętaj, aby podmienić powyższy link na właściwy adres Twojego repozytorium)*
+
 
 ### Uruchamianie
 
-* **Wersja online:** Po prostu wejdź na [👉 MÓJ LINK GITHUB PAGES 👈](https://twojanazwa.github.io/nazwa-repozytorium)
+* **Wersja online:** Po prostu wejdź na [👉 MÓJ LINK GITHUB PAGES 👈](https://wajdzi.github.io/portfolio/)
 * **Wersja lokalna:**
   1. Otwórz folder z pobranym projektem.
   2. Znajdź plik `index.html`.
